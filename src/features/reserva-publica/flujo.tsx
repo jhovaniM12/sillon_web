@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+﻿import { useState, type FormEvent } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import type { CitaSolicitud, CitaRespuesta } from "@/lib/citas";
@@ -110,12 +110,12 @@ export function Flujo({
       </Avatar>
       <div className="min-w-0 flex-1">
         {paso === 2 ? (
-          <p className="truncate text-sm font-medium text-crema">
+          <p className="text-sm font-medium text-crema wrap-anywhere">
             {servicio.nombre} · {estilista.nombre}
           </p>
         ) : (
           <>
-            <p className="truncate text-base font-semibold text-white">
+            <p className="text-base font-semibold text-white wrap-anywhere">
               {servicio.nombre}
             </p>
             <p className="mt-0.5 text-xs text-crema/80">
@@ -145,57 +145,61 @@ export function Flujo({
   }
 
   return (
-    <div className="flex flex-1 flex-col">
-      <Encabezado
-        salon={salon}
-        paso={paso}
-        resumen={resumen}
-        enviando={enviando}
-        volver={() => ir(paso === 3 ? 2 : 1)}
-      />
-      {paso === 1 && (
-        <ServicioProfesional
-          slug={slug}
-          servicios={servicios}
-          servicio={servicio}
-          equipo={equipo}
-          estilista={estilista}
-          onServicio={elegirServicio}
-          onEstilista={elegirEstilista}
-          continuar={() => ir(2)}
-        />
-      )}
-      {paso === 2 && servicio && estilista && (
-        <Horarios
-          slug={slug}
-          servicioId={servicio.id}
-          estilistaId={estilista.id}
-          fecha={fecha}
-          seleccion={turno}
-          ocupada={ocupada}
-          onFecha={(dia) => {
-            if (dia === fecha) return;
-            setFecha(dia);
-            limpiar();
-          }}
-          onHora={setTurno}
-          continuar={() => ir(3)}
-        />
-      )}
-      {paso === 3 && (
-        <DatosCliente
+    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:items-start lg:gap-12 xl:gap-16">
+      <div className="lg:sticky lg:top-8">
+        <Encabezado
+          salon={salon}
+          paso={paso}
           resumen={resumen}
-          fecha={fecha}
-          turno={turno}
-          nombre={nombre}
-          telefono={telefono}
-          onNombre={setNombre}
-          onTelefono={setTelefono}
-          solicitar={solicitar}
           enviando={enviando}
-          error={error}
+          volver={() => ir(paso === 3 ? 2 : 1)}
         />
-      )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {paso === 1 && (
+          <ServicioProfesional
+            slug={slug}
+            servicios={servicios}
+            servicio={servicio}
+            equipo={equipo}
+            estilista={estilista}
+            onServicio={elegirServicio}
+            onEstilista={elegirEstilista}
+            continuar={() => ir(2)}
+          />
+        )}
+        {paso === 2 && servicio && estilista && (
+          <Horarios
+            slug={slug}
+            servicioId={servicio.id}
+            estilistaId={estilista.id}
+            fecha={fecha}
+            seleccion={turno}
+            ocupada={ocupada}
+            onFecha={(dia) => {
+              if (dia === fecha) return;
+              setFecha(dia);
+              limpiar();
+            }}
+            onHora={setTurno}
+            continuar={() => ir(3)}
+          />
+        )}
+        {paso === 3 && (
+          <DatosCliente
+            resumen={resumen}
+            fecha={fecha}
+            turno={turno}
+            nombre={nombre}
+            telefono={telefono}
+            onNombre={setNombre}
+            onTelefono={setTelefono}
+            solicitar={solicitar}
+            enviando={enviando}
+            error={error}
+          />
+        )}
+      </div>
     </div>
   );
 }

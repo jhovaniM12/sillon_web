@@ -1,15 +1,12 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
-  Circle,
   CircleCheck,
-  Clock,
   MessageCircle,
   Scissors,
   Users,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { iniciales, precio } from "@/lib/formato";
@@ -41,16 +38,9 @@ export function ServicioProfesional({
     <>
       <section className="flex-1 space-y-6 pb-8">
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold tracking-tight text-tinta">
-              Elige tu servicio
-            </h2>
-            <Badge variant="secondary" className="px-2.5 py-0.5 text-xs">
-              {servicios.length}{" "}
-              {servicios.length === 1 ? "opción" : "opciones"}
-            </Badge>
-          </div>
-
+          <h2 className="font-marca text-3xl leading-tight font-bold tracking-tight text-tinta">
+            Elige tu servicio
+          </h2>
           {!servicios.length ? (
             <Card className="rounded-2xl border-dashed border-borde bg-card/90 py-10 text-center shadow-none">
               <CardContent className="flex flex-col items-center gap-3.5 px-6">
@@ -78,7 +68,7 @@ export function ServicioProfesional({
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-2.5">
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
               {servicios.map((s) => {
                 const activo = s.id === servicio?.id;
                 return (
@@ -88,50 +78,22 @@ export function ServicioProfesional({
                     aria-pressed={activo}
                     onClick={() => onServicio(s)}
                     className={cn(
-                      "group flex w-full flex-col gap-2 rounded-2xl border p-4 text-left transition-all duration-150",
-                      activo
-                        ? "border-bosque bg-bosque text-white shadow-md ring-2 ring-bosque/20"
-                        : "border-border bg-card text-foreground shadow-2xs hover:border-bosque/45 hover:bg-papel/50",
+                      "flex min-h-16 w-full items-start gap-2.5 border-border px-3 py-3 text-left transition-colors not-first:border-t focus-visible:outline-offset-[-3px] sm:gap-3.5 sm:px-4",
+                      activo ? "bg-menta/75 text-bosque" : "hover:bg-papel",
                     )}
                   >
-                    <div className="flex items-center gap-3">
-                      {activo ? (
-                        <CircleCheck className="size-5 shrink-0 text-ocre" />
-                      ) : (
-                        <Circle className="size-5 shrink-0 text-muted-foreground/60 group-hover:text-bosque" />
-                      )}
-                      <span className="mr-auto text-[15px] font-semibold">
-                        {s.nombre}
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-bosque/45" aria-hidden>
+                      {activo && <CircleCheck className="size-5 fill-bosque text-crema" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold wrap-anywhere">{s.nombre}</span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-suave wrap-anywhere">
+                        {s.duracionMinutos} min{s.descripcion && " · " + s.descripcion}
                       </span>
-                      <Badge
-                        className={cn(
-                          "shrink-0 px-2.5 py-0.5 text-xs font-semibold tabular-nums",
-                          activo
-                            ? "border-0 bg-ocre text-tinta"
-                            : "border-border bg-papel text-bosque",
-                        )}
-                        variant={activo ? "default" : "outline"}
-                      >
-                        {precio(s.precio)}
-                      </Badge>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 pl-8 text-xs">
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5",
-                          activo ? "text-crema/85" : "text-muted-foreground",
-                        )}
-                      >
-                        <Clock className="size-3.5 shrink-0" />
-                        {s.duracionMinutos} min
-                        {s.descripcion && " · " + s.descripcion}
-                      </span>
-                      {activo && (
-                        <span className="shrink-0 font-semibold text-durazno">
-                          Seleccionado
-                        </span>
-                      )}
-                    </div>
+                    </span>
+                    <strong className="shrink-0 text-sm font-semibold text-bosque tabular-nums">
+                      {precio(s.precio)}
+                    </strong>
                   </button>
                 );
               })}
@@ -141,7 +103,7 @@ export function ServicioProfesional({
 
         {servicio && (
           <div className="space-y-3">
-            <h2 className="text-lg font-semibold tracking-tight text-tinta">
+            <h2 className="font-marca text-2xl font-bold tracking-tight text-tinta">
               ¿Con quién te quieres atender?
             </h2>
 
@@ -156,7 +118,7 @@ export function ServicioProfesional({
                 </CardContent>
               </Card>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2">
                 {equipo.map((e) => {
                   const activo = e.id === estilista?.id;
                   return (
@@ -166,41 +128,19 @@ export function ServicioProfesional({
                       aria-pressed={activo}
                       onClick={() => onEstilista(e)}
                       className={cn(
-                        "flex min-h-[132px] flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-150",
+                        "flex min-h-14 items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-left transition-colors",
                         activo
-                          ? "border-bosque bg-bosque text-white shadow-md ring-2 ring-bosque/20"
-                          : "border-border bg-card text-foreground shadow-2xs hover:border-bosque/45 hover:bg-papel/50",
+                          ? "border-bosque bg-menta/75 text-bosque"
+                          : "border-border bg-card text-foreground hover:border-bosque/55 hover:bg-papel",
                       )}
                     >
-                      <div className="flex w-full items-start justify-between">
-                        <Avatar className="size-11 ring-1 ring-border/70">
-                          <AvatarFallback
-                            className={cn(
-                              "text-xs font-bold",
-                              activo
-                                ? "bg-ocre text-tinta"
-                                : "bg-arena text-bosque",
-                            )}
-                          >
-                            {iniciales(e.nombre)}
-                          </AvatarFallback>
-                        </Avatar>
-                        {activo ? (
-                          <CircleCheck className="size-5 text-ocre" />
-                        ) : (
-                          <Circle className="size-5 text-muted-foreground/50" />
-                        )}
-                      </div>
-                      <div>
-                        <p className="text-sm leading-snug font-semibold">
-                          {e.nombre}
-                        </p>
-                        {activo && (
-                          <p className="mt-0.5 text-[11px] font-medium text-durazno">
-                            Seleccionado
-                          </p>
-                        )}
-                      </div>
+                      <Avatar className="size-8">
+                        <AvatarFallback className="bg-arena text-xs font-semibold text-bosque">
+                          {iniciales(e.nombre)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="min-w-0 flex-1 text-sm font-semibold wrap-anywhere">{e.nombre}</span>
+                      {activo && <CircleCheck className="size-5 shrink-0 text-bosque" aria-hidden />}
                     </button>
                   );
                 })}
@@ -211,7 +151,7 @@ export function ServicioProfesional({
       </section>
 
       {servicios.length > 0 && (
-        <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema/95 py-4 backdrop-blur-xs">
+        <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
           {servicio && estilista && (
             <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
               <span className="truncate text-muted-foreground">
@@ -225,7 +165,7 @@ export function ServicioProfesional({
           <Button
             type="button"
             size="lg"
-            className="h-12 w-full rounded-xl text-[15px] font-semibold shadow-xs"
+            className="h-12 w-full justify-between rounded-[10px] px-4 text-[15px] font-semibold"
             disabled={!servicio || !estilista}
             onClick={continuar}
           >

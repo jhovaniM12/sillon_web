@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -7,13 +7,9 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-  CircleCheck,
-  Clock,
-  DollarSign,
   Plus,
   RefreshCw,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -112,64 +108,38 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
   const hayFiltros = filtro !== "todas" || termino.length > 0;
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold tracking-wider text-bosque uppercase">
-              Agenda diaria
-            </span>
-            {fecha === hoy && (
-              <Badge
-                variant="outline"
-                className="border-bosque/25 bg-menta px-2 py-0 text-[11px] font-semibold text-bosque"
-              >
-                Hoy
-              </Badge>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="relative inline-flex items-center gap-2 font-marca text-2xl leading-tight font-bold tracking-tight text-tinta sm:text-[30px]">
-              <span>
-                {fechaTexto(fecha, { weekday: "long" })},{" "}
-                {fechaTexto(fecha, {
-                  day: "numeric",
-                  month: "long",
-                  ...(fecha.slice(0, 4) !== hoy.slice(0, 4)
-                    ? { year: "numeric" }
-                    : {}),
-                })}
-              </span>
-              <CalendarDays className="size-5 shrink-0 text-bosque/70" />
-              <input
-                aria-label="Fecha de la agenda"
-                type="date"
-                value={fecha}
-                className="absolute inset-0 size-full cursor-pointer opacity-0 focus-visible:bg-crema focus-visible:opacity-100 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:size-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-                onChange={(e) => {
-                  if (e.target.value && e.target.validity.valid)
-                    ir(e.target.value);
-                }}
-              />
-            </h1>
-          </div>
+    <div className="space-y-5">
+      <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-marca text-4xl leading-none font-bold tracking-[-0.035em] text-tinta sm:text-5xl">
+            Agenda
+          </h1>
+          <p className="mt-2.5 text-sm font-medium text-suave first-letter:uppercase">
+            <time dateTime={fecha}>
+              {fechaTexto(fecha, {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-xl border border-border bg-card p-1 shadow-2xs">
+          <div className="inline-flex items-center rounded-[10px] border border-border bg-card">
             <Button
               variant="ghost"
               aria-label="Día anterior"
-              size="icon-sm"
-              className="rounded-lg"
+              size="icon"
+              className="size-10 rounded-l-[9px] rounded-r-none sm:size-11"
               onClick={() => ir(desplazar(fecha, -1))}
             >
               <ChevronLeft className="size-4" />
             </Button>
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 rounded-lg px-3 text-xs font-semibold"
+              className="h-10 rounded-none border-x border-border px-3 sm:h-11"
               onClick={() => ir(hoy)}
             >
               Hoy
@@ -177,28 +147,36 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
             <Button
               variant="ghost"
               aria-label="Día siguiente"
-              size="icon-sm"
-              className="rounded-lg"
+              size="icon"
+              className="size-10 rounded-l-none rounded-r-[9px] sm:size-11"
               onClick={() => ir(desplazar(fecha, 1))}
             >
               <ChevronRight className="size-4" />
             </Button>
           </div>
-
+          <label className="relative grid size-11 place-items-center rounded-[10px] border border-border bg-card text-bosque hover:bg-papel focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ocre">
+            <CalendarDays className="size-4" aria-hidden />
+            <input
+              aria-label="Fecha de la agenda"
+              type="date"
+              value={fecha}
+              className="absolute inset-0 size-full cursor-pointer opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:size-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+              onChange={(e) => {
+                if (e.target.value && e.target.validity.valid) ir(e.target.value);
+              }}
+            />
+          </label>
           <Button
             variant="outline"
             size="icon"
-            className="size-10 rounded-xl bg-card"
+            className="size-11 rounded-[10px] bg-card shadow-none"
             aria-label="Actualizar agenda"
             onClick={() => navegar(() => router.refresh())}
           >
-            <RefreshCw
-              className={cn("size-4", actualizando && "animate-spin")}
-            />
+            <RefreshCw className={cn("size-4", actualizando && "motion-safe:animate-spin")} />
           </Button>
-
           {esDueno && (
-            <Button asChild className="h-10 rounded-xl px-4 shadow-xs">
+            <Button asChild className="h-11 rounded-[10px] px-3.5">
               <Link href={"/agenda/nueva?fecha=" + fecha}>
                 <Plus className="size-4" />
                 Nueva cita
@@ -208,117 +186,41 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
         </div>
       </header>
 
-      <section
-        aria-label="Resumen del día"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-      >
-        <Card className="animar-tarjeta gap-0 rounded-2xl border-border/90 py-4 shadow-2xs transition-shadow hover:shadow-sm">
-          <CardContent className="flex items-center justify-between px-5">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Citas programadas
-              </p>
-              <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
-                {citas.length}
-              </p>
-            </div>
-            <span className="grid size-10 place-items-center rounded-xl bg-papel text-bosque">
-              <CalendarDays className="size-5" />
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card
-          style={{ animationDelay: "50ms" }}
-          className={cn(
-            "animar-tarjeta gap-0 rounded-2xl py-4 shadow-2xs transition-shadow hover:shadow-sm",
-            pendientes > 0
-              ? "border-ocre/55 bg-durazno/45"
-              : "border-border/90",
-          )}
-        >
-          <CardContent className="flex items-center justify-between px-5">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Por confirmar
-              </p>
-              <p
-                className={cn(
-                  "mt-1 text-2xl font-bold tracking-tight tabular-nums",
-                  pendientes > 0 ? "text-[#7a3b06]" : "text-foreground",
-                )}
-              >
-                {pendientes}
-              </p>
-            </div>
-            <span
+      <section aria-label="Resumen del día" className="overflow-hidden rounded-xl border border-border bg-papel/70">
+        <dl className="grid grid-cols-2 items-stretch md:grid-cols-4">
+          {[
+            { etiqueta: "Citas programadas", valor: citas.length },
+            { etiqueta: "Por confirmar", valor: pendientes, alerta: pendientes > 0 },
+            { etiqueta: "Confirmadas", valor: confirmadas },
+            { etiqueta: "Ingreso estimado", valor: precio(ingresoEstimado) },
+          ].map(({ etiqueta, valor, alerta }) => (
+            <div
+              key={etiqueta}
               className={cn(
-                "grid size-10 place-items-center rounded-xl",
-                pendientes > 0
-                  ? "bg-durazno text-ocre"
-                  : "bg-menta/70 text-bosque",
+                "flex min-w-0 flex-col-reverse gap-1 border-border px-3.5 py-3 even:border-l nth-[n+3]:border-t sm:px-5 md:nth-[n+3]:border-t-0 md:not-first:border-l",
+                alerta && "bg-durazno text-[#703802]",
               )}
             >
-              {pendientes > 0 ? (
-                <Clock className="size-5" />
-              ) : (
-                <Sparkles className="size-5" />
-              )}
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card
-          style={{ animationDelay: "100ms" }}
-          className="animar-tarjeta gap-0 rounded-2xl border-border/90 py-4 shadow-2xs transition-shadow hover:shadow-sm"
-        >
-          <CardContent className="flex items-center justify-between px-5">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Confirmadas
-              </p>
-              <p className="mt-1 text-2xl font-bold tracking-tight text-bosque tabular-nums">
-                {confirmadas}
-              </p>
+              <dt className={cn("text-xs font-medium", !alerta && "text-suave")}>{etiqueta}</dt>
+              <dd className="text-lg font-semibold tracking-tight tabular-nums sm:text-xl">{valor}</dd>
             </div>
-            <span className="grid size-10 place-items-center rounded-xl bg-menta text-bosque">
-              <CircleCheck className="size-5" />
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card
-          style={{ animationDelay: "150ms" }}
-          className="animar-tarjeta gap-0 rounded-2xl border-border/90 py-4 shadow-2xs transition-shadow hover:shadow-sm"
-        >
-          <CardContent className="flex items-center justify-between px-5">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                Ingreso estimado
-              </p>
-              <p className="mt-1 text-2xl font-bold tracking-tight text-bosque tabular-nums">
-                {precio(ingresoEstimado)}
-              </p>
-            </div>
-            <span className="grid size-10 place-items-center rounded-xl bg-papel text-ocre">
-              <DollarSign className="size-5" />
-            </span>
-          </CardContent>
-        </Card>
+          ))}
+        </dl>
       </section>
 
       {citas.length > 0 && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Tabs
+            className="min-w-0"
             value={filtro}
             onValueChange={(v) => setFiltro(v as FiltroEstado)}
           >
-            <TabsList>
+            <TabsList aria-label="Filtrar citas por estado" className="grid h-11 w-full grid-cols-3 sm:inline-flex sm:w-fit">
               <TabsTrigger value="todas">
                 Todas
                 <Badge
                   variant="secondary"
-                  className="ml-0.5 h-5 px-1.5 text-[11px]"
+                  className="ml-0.5 hidden h-5 px-1.5 text-[11px] sm:inline-flex"
                 >
                   {citas.length}
                 </Badge>
@@ -326,7 +228,7 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
               <TabsTrigger value="pendientes">
                 Pendientes
                 {pendientes > 0 && (
-                  <Badge className="ml-0.5 h-5 bg-ocre px-1.5 text-[11px] text-white">
+                  <Badge className="ml-0.5 hidden h-5 bg-durazno px-1.5 text-[11px] text-[#703802] hover:bg-durazno sm:inline-flex">
                     {pendientes}
                   </Badge>
                 )}
@@ -335,7 +237,7 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
                 Confirmadas
                 <Badge
                   variant="secondary"
-                  className="ml-0.5 h-5 px-1.5 text-[11px]"
+                  className="ml-0.5 hidden h-5 px-1.5 text-[11px] sm:inline-flex"
                 >
                   {confirmadas}
                 </Badge>
@@ -349,8 +251,8 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
               type="search"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar cliente, servicio o estilista…"
-              className="h-10 rounded-xl bg-card pr-9 pl-9"
+              placeholder="Buscar citas…"
+              className="h-11 rounded-[10px] bg-card pr-9 pl-9 shadow-none"
               aria-label="Buscar citas"
             />
             {busqueda && (
@@ -370,19 +272,18 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
       {!citas.length ? (
         <Card
           role="status"
-          className="rounded-2xl border-dashed border-borde bg-card/80 px-6 py-16 text-center shadow-none"
+          className="rounded-xl border-border bg-card/80 px-4 py-14 text-center shadow-none"
         >
           <CardContent className="flex flex-col items-center gap-3">
-            <span className="grid size-14 place-items-center rounded-2xl bg-papel text-bosque ring-1 ring-border">
+            <span className="grid size-12 place-items-center rounded-full border border-border bg-papel text-bosque">
               <CalendarDays className="size-7" />
             </span>
             <div className="space-y-1">
-              <h2 className="text-lg font-semibold">
+              <h2 className="font-marca text-2xl font-bold text-tinta">
                 No hay citas para este día
               </h2>
               <p className="max-w-sm text-sm text-muted-foreground">
-                Cambia de fecha para consultar otros turnos o agenda una nueva
-                cita directamente.
+                Cambia de fecha para consultar otros turnos.
               </p>
             </div>
             {esDueno && (
@@ -398,7 +299,7 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
       ) : !citasFiltradas.length ? (
         <Card
           role="status"
-          className="rounded-2xl border-dashed border-borde bg-card/80 px-6 py-12 text-center shadow-none"
+          className="rounded-xl border-border bg-card/80 px-4 py-12 text-center shadow-none"
         >
           <CardContent className="flex flex-col items-center gap-3">
             <p className="text-base font-semibold">
@@ -424,21 +325,21 @@ export function Agenda({ fecha, hoy, citas, equipo, esDueno }: Props) {
         </Card>
       ) : (
         <>
-          <div className="space-y-3 lg:hidden">
+          <div className="space-y-2.5 lg:hidden">
             {citasFiltradas.map(tarjeta)}
           </div>
 
-          <Card className="hidden gap-0 overflow-hidden rounded-2xl border-border py-0 shadow-xs lg:block">
-            <div className="overflow-x-auto">
+          <Card className="hidden gap-0 overflow-hidden rounded-xl border-border py-0 shadow-none lg:block">
+            <div className="overflow-x-auto focus-visible:outline-offset-[-3px]" tabIndex={0} role="region" aria-label="Turnos por profesional">
               <table
                 className="w-full table-fixed border-collapse text-left"
-                style={{ minWidth: 112 + equipo.length * 316 }}
+                style={{ minWidth: 100 + equipo.length * 235 }}
               >
                 <thead className="bg-papel/90">
                   <tr>
                     <th
                       scope="col"
-                      className="w-[112px] px-4 py-3.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                      className="w-[100px] px-3.5 py-3 text-xs font-semibold text-muted-foreground"
                     >
                       Hora
                     </th>

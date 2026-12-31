@@ -25,28 +25,27 @@ export function Resultado({
   const Icono = pendiente ? Clock : CircleCheck;
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col">
       <section
         role="status"
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-bosque p-6 text-white shadow-md"
+        className="rounded-xl bg-bosque p-6 text-crema sm:p-8"
       >
-        <div className="pointer-events-none absolute -top-14 -right-14 size-44 rounded-full bg-ocre/25 blur-2xl" />
-        <span className="relative inline-grid size-12 place-items-center rounded-2xl bg-ocre text-tinta shadow-xs">
+        <span className="inline-grid size-11 place-items-center rounded-full bg-menta text-bosque">
           <Icono className="size-6" />
         </span>
-        <h1 className="relative mt-4 font-marca text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
+        <h1 className="mt-4 font-marca text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
           {pendiente
             ? "Recibimos tu solicitud"
             : "Cita " + estado.toLowerCase()}
         </h1>
-        <p className="relative mt-1.5 text-sm text-crema/85">
+        <p className="mt-2 text-sm text-crema/85">
           {pendiente
             ? `${salon} confirmará tu turno en breve.`
             : `Tu turno en ${salon} está registrado.`}
         </p>
       </section>
 
-      <Card className="my-6 rounded-2xl border-bosque/25 shadow-sm">
+      <Card className="my-6 rounded-xl border-border shadow-none">
         <CardHeader className="border-b border-border/80 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

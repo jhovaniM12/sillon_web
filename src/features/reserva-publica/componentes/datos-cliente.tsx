@@ -1,4 +1,4 @@
-import type { FormEvent, ReactNode } from "react";
+﻿import type { FormEvent, ReactNode } from "react";
 import {
   AlertCircle,
   Calendar,
@@ -44,15 +44,15 @@ export function DatosCliente({
   return (
     <form onSubmit={solicitar} className="flex flex-1 flex-col">
       <div className="space-y-1">
-        <h1 className="text-xl font-semibold tracking-tight text-tinta">
+        <h2 className="font-marca text-3xl leading-tight font-bold tracking-tight text-tinta">
           Revisa tu solicitud
-        </h1>
+        </h2>
         <p className="text-sm text-muted-foreground">
           Verifica tu turno y déjanos tus datos para confirmarlo.
         </p>
       </div>
 
-      <div className="my-5 rounded-2xl border border-white/10 bg-tinta p-5 text-crema shadow-sm">
+      <div className="my-5 rounded-2xl border border-white/10 bg-bosque p-5 text-crema">
         {resumen}
         <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-dashed border-white/25 pt-4 text-xs font-medium text-crema/90 sm:text-sm">
           <span className="inline-flex items-center gap-1.5">
@@ -70,7 +70,7 @@ export function DatosCliente({
         </div>
       </div>
 
-      <Card className="mb-8 rounded-2xl shadow-2xs">
+      <Card className="mb-8 rounded-xl shadow-none">
         <CardContent className="space-y-4">
           <fieldset disabled={enviando} className="space-y-4">
             <div className="grid gap-1.5">
@@ -118,7 +118,7 @@ export function DatosCliente({
         </CardContent>
       </Card>
 
-      <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema/95 py-4 backdrop-blur-xs">
+      <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {error && (
           <Alert variant="destructive" className="mb-3 bg-red-50/80">
             <AlertCircle />
@@ -129,7 +129,7 @@ export function DatosCliente({
           type="submit"
           size="lg"
           disabled={enviando}
-          className="h-12 w-full rounded-xl text-[15px] font-semibold shadow-xs"
+          className="h-12 w-full justify-between rounded-[10px] px-4 text-[15px] font-semibold"
         >
           {enviando ? (
             <Loader2 className="size-4 animate-spin" />

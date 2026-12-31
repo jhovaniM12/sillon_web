@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
@@ -126,9 +126,9 @@ export function Horarios({
       <section className="flex-1 space-y-6 pb-8">
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-xl font-semibold tracking-tight text-tinta">
+            <h2 className="font-marca text-3xl leading-tight font-bold tracking-tight text-tinta">
               Elige fecha y hora
-            </h1>
+            </h2>
             {calendario(fechaTexto(fecha, { month: "long" }))}
           </div>
 
@@ -169,9 +169,9 @@ export function Horarios({
 
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-tinta">
+            <h3 className="text-base font-semibold text-tinta">
               Horas disponibles
-            </h2>
+            </h3>
             <Badge variant="secondary" className="px-2.5 py-0.5 text-xs">
               {fechaLarga}
             </Badge>
@@ -251,18 +251,18 @@ export function Horarios({
                     aria-pressed={activo}
                     onClick={() => onHora(t)}
                     className={cn(
-                      "flex h-12 items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold tabular-nums transition-all",
+                      "flex h-12 items-center justify-center gap-1.5 rounded-[10px] border text-sm font-semibold tabular-nums transition-colors",
                       bloqueado
                         ? "cursor-not-allowed border-red-300 bg-red-50 text-red-700 line-through"
                         : activo
-                          ? "border-bosque bg-bosque text-white shadow-sm ring-2 ring-bosque/20"
-                          : "border-border bg-card text-foreground shadow-2xs hover:border-bosque/45 hover:bg-papel/60",
+                          ? "border-bosque bg-menta/75 text-bosque"
+                          : "border-border bg-card text-foreground hover:border-bosque/45 hover:bg-papel/60",
                     )}
                   >
                     {bloqueado ? (
                       <Ban className="size-3.5" />
                     ) : (
-                      activo && <CircleCheck className="size-4 text-ocre" />
+                      activo && <CircleCheck className="size-4" />
                     )}
                     {hora(t)}
                   </button>
@@ -273,7 +273,7 @@ export function Horarios({
         </div>
       </section>
 
-      <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema/95 py-4 backdrop-blur-xs">
+      <footer className="sticky bottom-0 mt-auto border-t border-border bg-crema pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
           <span className="text-muted-foreground">{fechaLarga}</span>
           {elegida ? (
@@ -289,7 +289,7 @@ export function Horarios({
         <Button
           type="button"
           size="lg"
-          className="h-12 w-full rounded-xl text-[15px] font-semibold shadow-xs"
+          className="h-12 w-full justify-between rounded-[10px] px-4 text-[15px] font-semibold"
           disabled={!elegida}
           onClick={continuar}
         >

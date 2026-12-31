@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -40,6 +40,23 @@ import { cn } from "@/lib/utils";
 
 const CLAVE_COLAPSADO = "sillon-sidebar-colapsado";
 
+function leerColapso() {
+  try {
+    return localStorage.getItem(CLAVE_COLAPSADO) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function suscribirColapso(actualizar: () => void) {
+  window.addEventListener("storage", actualizar);
+  return () => window.removeEventListener("storage", actualizar);
+}
+
+function colapsoInicial() {
+  return false;
+}
+
 type Vista = "agenda" | "salon" | "solicitudes" | "plan";
 
 type Props = {
@@ -65,29 +82,23 @@ function detectarVista(pathname: string): Vista {
 export function SidebarInteractivo({ salon, sesion }: Props) {
   const pathname = usePathname();
   const vista = detectarVista(pathname);
-  const [colapsado, setColapsado] = useState(false);
+  const preferenciaGuardada = useSyncExternalStore(
+    suscribirColapso,
+    leerColapso,
+    colapsoInicial,
+  );
+  const [preferenciaLocal, setPreferenciaLocal] = useState<boolean>();
+  const colapsado = preferenciaLocal ?? preferenciaGuardada;
   const [menuMovil, setMenuMovil] = useState(false);
 
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(CLAVE_COLAPSADO) === "1") {
-        setColapsado(true);
-      }
-    } catch {
-      // Ignorar si el almacenamiento está restringido.
-    }
-  }, []);
-
   function alternarColapso() {
-    setColapsado((prev) => {
-      const siguiente = !prev;
-      try {
-        localStorage.setItem(CLAVE_COLAPSADO, siguiente ? "1" : "0");
-      } catch {
-        // Ignorar si el almacenamiento está restringido.
-      }
-      return siguiente;
-    });
+    const siguiente = !colapsado;
+    setPreferenciaLocal(siguiente);
+    try {
+      localStorage.setItem(CLAVE_COLAPSADO, siguiente ? "1" : "0");
+    } catch {
+      // La preferencia local sigue disponible durante la sesión.
+    }
   }
 
   const itemsPrincipales: ItemNav[] = [
@@ -140,10 +151,10 @@ export function SidebarInteractivo({ salon, sesion }: Props) {
         asChild
         variant="ghost"
         className={cn(
-          "relative h-10 rounded-xl text-sm font-medium transition-all duration-150",
+          "h-11 rounded-[10px] text-sm font-medium transition-colors",
           compacto ? "w-11 justify-center px-0" : "w-full justify-start gap-3 px-3",
           activo
-            ? "bg-bosque text-crema shadow-xs ring-1 ring-ocre/45 hover:bg-bosque hover:text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r-full before:bg-ocre"
+            ? "bg-crema text-bosque hover:bg-crema hover:text-bosque"
             : "text-crema/75 hover:bg-white/[0.07] hover:text-crema",
         )}
       >
@@ -208,7 +219,6 @@ export function SidebarInteractivo({ salon, sesion }: Props) {
                 <MarcaSillon variante="completa" tema="oscuro" tamano="sm" />
               </SheetTitle>
               <div className="mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
-                <span className="size-2 shrink-0 rounded-full bg-emerald-400" />
                 <span className="truncate text-xs font-medium text-crema/90">
                   {salon.nombre}
                 </span>
@@ -219,9 +229,6 @@ export function SidebarInteractivo({ salon, sesion }: Props) {
               aria-label="Navegación móvil"
               className="flex flex-1 flex-col gap-1.5 px-3 py-4"
             >
-              <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-crema/45 uppercase">
-                Gestión
-              </p>
               {itemsPrincipales.map((item) =>
                 renderNavLink(item, false, () => setMenuMovil(false)),
               )}
@@ -264,7 +271,7 @@ export function SidebarInteractivo({ salon, sesion }: Props) {
       <aside
         className={cn(
           "hidden border-r border-white/10 bg-tinta text-crema transition-[width] duration-200 ease-out md:sticky md:top-0 md:flex md:h-dvh md:shrink-0 md:flex-col md:overflow-x-hidden md:overflow-y-auto",
-          colapsado ? "md:w-[78px] md:px-3 md:py-5" : "md:w-64 md:px-4 md:py-6",
+          colapsado ? "md:w-[78px] md:px-3 md:py-5" : "md:w-56 md:px-4 md:py-6",
         )}
       >
         <div
@@ -310,31 +317,17 @@ export function SidebarInteractivo({ salon, sesion }: Props) {
         </div>
 
         {!colapsado ? (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
-            <span className="size-2 shrink-0 rounded-full bg-emerald-400" />
-            <p className="truncate text-[13px] font-medium text-crema/90">
+          <div className="mt-5 px-1">
+            <p className="truncate text-sm font-medium text-crema/90">
               {salon.nombre}
             </p>
+            {salon.ciudad && <p className="mt-0.5 truncate text-xs text-crema/70">{salon.ciudad}</p>}
           </div>
-        ) : (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <div className="mx-auto mt-4 flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-                <span className="size-2.5 rounded-full bg-emerald-400" />
-              </div>
-            </TooltipTrigger>
-            <TooltipContent side="right">{salon.nombre}</TooltipContent>
-          </Tooltip>
-        )}
+        ) : null}
 
         <Separator className="my-5 bg-white/10" />
 
         <div className="space-y-1.5">
-          {!colapsado && (
-            <p className="px-3 text-[11px] font-semibold tracking-wider text-crema/45 uppercase">
-              Gestión
-            </p>
-          )}
           <nav
             aria-label="Panel del personal"
             className={cn(

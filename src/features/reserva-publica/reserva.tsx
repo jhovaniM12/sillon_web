@@ -36,18 +36,18 @@ export default function Reserva({ slug }: { slug: string }) {
 
   return (
     <main className="min-h-dvh bg-crema text-foreground">
-      <div className="mx-auto flex min-h-dvh max-w-[620px] flex-col px-4 pt-4 sm:px-8 sm:pt-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mx-auto flex min-h-dvh max-w-[640px] flex-col px-4 pt-4 sm:px-8 sm:pt-6 lg:max-w-[1120px] lg:px-10">
+        <div className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-4 lg:mb-9">
           <MarcaSillon variante="compacta" tema="claro" tamano="sm" />
           {salon && (
             <Button
               asChild
               variant="outline"
               size="sm"
-              className="h-9 rounded-full border-border bg-card px-3.5 text-xs font-semibold text-bosque shadow-2xs hover:bg-papel"
+              className="h-11 rounded-[10px] border-border bg-card px-3 text-xs font-semibold text-bosque shadow-none hover:bg-papel"
             >
               <Link href={"/reservar/" + encodeURIComponent(slug) + "/consulta"}>
-                <MessageCircle className="size-3.5 text-ocre" />
+                <MessageCircle className="size-4" />
                 Consultar al salón
               </Link>
             </Button>
@@ -91,12 +91,10 @@ export default function Reserva({ slug }: { slug: string }) {
             </Button>
           </div>
         ) : (
-          <div role="status" aria-label="Cargando salón…" className="space-y-5">
-            <Skeleton className="h-44 w-full rounded-2xl" />
-            <div className="grid grid-cols-3 gap-2">
-              <Skeleton className="h-9 rounded-xl" />
-              <Skeleton className="h-9 rounded-xl" />
-              <Skeleton className="h-9 rounded-xl" />
+          <div role="status" aria-label="Cargando salón…" className="space-y-5 lg:grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+            <div className="space-y-4">
+              <Skeleton className="h-44 w-full rounded-xl" />
+              <Skeleton className="h-10 w-full rounded-lg" />
             </div>
             <div className="space-y-3">
               <Skeleton className="h-24 w-full rounded-2xl" />

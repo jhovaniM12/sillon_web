@@ -17,7 +17,7 @@
   --color-destructive: #a82121;
   --color-border: #ded5c3;
   --color-input: #c9bfa9;
-  --color-ring: #b59463;
+  --color-ring: #94663e;
   --font-sans: "Inter Variable", Arial, sans-serif;
   --font-marca: "Playfair", Georgia, serif;
   --color-bosque: #112d24;
@@ -38,6 +38,11 @@
   }
   body {
     @apply bg-crema font-sans text-foreground;
+    caret-color: var(--color-bosque);
+  }
+  ::selection {
+    background: var(--color-menta);
+    color: var(--color-tinta);
   }
   button:enabled {
     cursor: pointer;
@@ -46,7 +51,7 @@
     cursor: wait;
   }
   :focus-visible {
-    outline: 2px solid var(--color-ocre);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
 }

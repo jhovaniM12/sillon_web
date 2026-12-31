@@ -1,7 +1,5 @@
-import Image from "next/image";
-import { ArrowLeft, Check, MapPin, Sparkles } from "lucide-react";
+﻿import { ArrowLeft, Check, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Salon } from "../api";
@@ -14,150 +12,81 @@ type Props = {
   volver: () => void;
 };
 
-const PASOS = [
-  { numero: 1, titulo: "Servicio" },
-  { numero: 2, titulo: "Fecha y hora" },
-  { numero: 3, titulo: "Tus datos" },
-] as const;
+const PASOS = ["Servicio", "Fecha y hora", "Tus datos"] as const;
 
 export function Encabezado({ salon, paso, resumen, enviando, volver }: Props) {
+  const ubicacion = [salon.direccion, salon.ciudad].filter(Boolean).join(" · ");
+
   return (
-    <>
-      {paso === 1 ? (
-        <header className="relative isolate flex min-h-[176px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-tinta p-5 text-crema shadow-md sm:p-6">
-          <Image
-            fill
-            priority
-            sizes="(max-width:620px) 100vw, 556px"
-            className="-z-20 object-cover opacity-50"
-            src="/barberia.png"
-            alt=""
-          />
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-tinta via-tinta/75 to-tinta/25" />
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge className="gap-1 border-0 bg-ocre px-2.5 py-1 text-[11px] font-semibold text-tinta shadow-2xs">
-              <Sparkles className="size-3" />
-              Reserva sin cuenta
-            </Badge>
-            <Badge
-              variant="outline"
-              className="border-white/25 bg-tinta/70 px-2.5 py-1 text-[11px] font-medium text-crema backdrop-blur-xs"
-            >
-              Paso 1 de 3
-            </Badge>
-          </div>
-
-          <div className="mt-6 space-y-1">
-            <h1 className="font-marca text-2xl leading-tight font-bold tracking-tight text-white wrap-anywhere sm:text-3xl">
-              {salon.nombre}
-            </h1>
-            {(salon.ciudad || salon.direccion) && (
-              <p className="flex flex-wrap items-center gap-1.5 text-xs text-crema/85 sm:text-sm">
-                <MapPin className="size-3.5 shrink-0 text-ocre" />
-                <span>
-                  {[salon.direccion, salon.ciudad].filter(Boolean).join(" · ")}
-                </span>
-              </p>
-            )}
-          </div>
-        </header>
-      ) : (
-        <header
-          className={cn(
-            "rounded-2xl border p-4 shadow-2xs",
-            paso === 2
-              ? "border-white/10 bg-tinta text-crema"
-              : "border-border bg-card text-foreground",
-          )}
-        >
-          <div className="flex items-center gap-3">
+    <div>
+      <header className="overflow-hidden rounded-xl bg-bosque text-crema">
+        <div className={cn("p-5 lg:p-7", paso === 1 && "sm:py-7 lg:pt-10")}>
+          {paso > 1 && (
             <Button
               type="button"
-              variant="outline"
-              size="icon"
-              aria-label="Volver"
+              variant="ghost"
               disabled={enviando}
               onClick={volver}
-              className={cn(
-                "size-10 shrink-0 rounded-full",
-                paso === 2
-                  ? "border-white/25 bg-bosque text-white hover:bg-bosque/80 hover:text-white"
-                  : "border-border bg-card",
-              )}
+              className="-ml-2 mb-3 h-11 justify-start rounded-lg px-2 text-crema hover:bg-white/10 hover:text-crema"
             >
               <ArrowLeft className="size-4" />
+              {paso === 2 ? "Volver a servicios" : "Volver a horarios"}
             </Button>
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-marca text-lg leading-tight font-bold">
-                {salon.nombre}
-              </p>
-              {salon.ciudad && (
-                <p
-                  className={cn(
-                    "truncate text-xs",
-                    paso === 2 ? "text-crema/70" : "text-muted-foreground",
-                  )}
-                >
-                  {salon.ciudad}
-                </p>
-              )}
-            </div>
-            <Badge
-              variant="outline"
-              className={cn(
-                "shrink-0 px-2.5 py-1 text-[11px]",
-                paso === 2
-                  ? "border-white/25 bg-white/10 text-crema"
-                  : "border-border bg-papel text-foreground",
-              )}
-            >
-              Paso {paso} de 3
-            </Badge>
-          </div>
-          {paso === 2 && (
-            <div className="mt-3.5 border-t border-white/15 pt-3.5">
-              {resumen}
-            </div>
           )}
-        </header>
-      )}
+          <h1
+            className={cn(
+              "font-marca leading-[1.06] font-bold tracking-[-0.03em] wrap-anywhere",
+              paso === 1 ? "text-4xl sm:text-5xl" : "text-2xl lg:text-4xl",
+            )}
+          >
+            {salon.nombre}
+          </h1>
+          {ubicacion && (
+            <p className="mt-3 flex gap-2 text-sm leading-snug text-crema/85">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-ocre" aria-hidden />
+              <span>{ubicacion}</span>
+            </p>
+          )}
+        </div>
+        {paso !== 3 && (
+          <div className="border-t border-crema/20 px-5 py-3.5 lg:px-7">
+            {paso === 1 ? <p className="text-sm text-crema/85">Reserva sin cuenta</p> : resumen}
+          </div>
+        )}
+      </header>
 
-      <nav aria-label="Progreso de reserva" className="my-5">
-        <ol className="grid grid-cols-3 gap-2">
-          {PASOS.map(({ numero, titulo }) => {
+      <nav aria-label="Progreso de reserva" className="my-5 lg:mb-0">
+        <ol className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-0">
+          {PASOS.map((titulo, indice) => {
+            const numero = indice + 1;
             const completado = numero < paso;
             const activo = numero === paso;
             return (
               <li
-                key={numero}
+                key={titulo}
+                aria-current={activo ? "step" : undefined}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-medium transition-colors",
+                  "flex min-w-0 items-center gap-1.5 border-b-2 px-0.5 py-2 text-xs font-medium sm:text-sm lg:border-b lg:px-2 lg:py-3",
                   activo
-                    ? "border-bosque/35 bg-card text-bosque shadow-2xs"
-                    : completado
-                      ? "border-bosque/20 bg-menta/55 text-bosque"
-                      : "border-border/70 bg-papel/60 text-muted-foreground",
+                    ? "border-bosque font-semibold text-bosque lg:bg-papel"
+                    : "border-border text-suave",
                 )}
               >
                 <span
                   className={cn(
-                    "grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold",
-                    activo
-                      ? "bg-bosque text-white"
-                      : completado
-                        ? "bg-bosque text-white"
-                        : "bg-arena text-muted-foreground",
+                    "grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold tabular-nums lg:size-6",
+                    activo ? "bg-bosque text-crema" : "bg-arena text-bosque",
                   )}
                 >
                   {completado ? <Check className="size-3" /> : numero}
                 </span>
-                <span className="truncate">{titulo}</span>
+                <span>{titulo}</span>
+                {completado && <span className="sr-only"> (completado)</span>}
               </li>
             );
           })}
         </ol>
       </nav>
-    </>
+    </div>
   );
 }
