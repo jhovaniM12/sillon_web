@@ -1,26 +1,175 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #fbf8f1;
+  --color-foreground: #141c19;
+  --color-card: #fffefb;
+  --color-card-foreground: #141c19;
+  --color-primary: #112d24;
+  --color-primary-foreground: #fbf8f1;
+  --color-secondary: #eae2d2;
+  --color-secondary-foreground: #112d24;
+  --color-muted: #f4efe4;
+  --color-muted-foreground: #4c5752;
+  --color-accent: #e5eee9;
+  --color-accent-foreground: #112d24;
+  --color-destructive: #a82121;
+  --color-border: #ded5c3;
+  --color-input: #c9bfa9;
+  --color-ring: #b59463;
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-marca: "Playfair", Georgia, serif;
+  --color-bosque: #112d24;
+  --color-tinta: #0c2019;
+  --color-crema: #fbf8f1;
+  --color-papel: #f4efe4;
+  --color-arena: #eae2d2;
+  --color-borde: #d5cab5;
+  --color-suave: #4c5752;
+  --color-ocre: #c2a273;
+  --color-menta: #dcece3;
+  --color-durazno: #f5ecdc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-crema font-sans text-foreground;
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ocre);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .accion {
+    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-bosque px-4 text-[15px] font-semibold text-crema transition-all hover:bg-[#194033] active:scale-[0.99] disabled:opacity-60;
+  }
+  .aviso-error {
+    @apply flex items-center gap-2 rounded-xl border border-red-600/40 bg-[#ffddd7] p-3 text-[13px] text-red-900;
+  }
+  .boton-icono {
+    @apply inline-grid size-10 shrink-0 place-items-center rounded-full border border-borde bg-card transition-colors hover:bg-papel;
+  }
+  .animar-entrada {
+    animation: page-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animar-tarjeta {
+    animation: card-rise 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-entrada,
+  .animar-tarjeta {
+    animation: none !important;
+  }
 }

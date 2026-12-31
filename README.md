@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sillón
 
-## Getting Started
+Configura `NEXT_PUBLIC_API_URL=http://localhost:8080` en `.env.local` antes de arrancar Next.js.
+Inicia el backend Spring Boot y usa `pnpm dev` en este proyecto.
 
-First, run the development server:
+| Ruta | Función | API de Spring |
+| --- | --- | --- |
+| `/` | Acceso a la agenda con redirección al login si hace falta | |
+| `/login` | Acceso de dueños y estilistas | `POST /api/auth/login` |
+| `/agenda?fecha=AAAA-MM-DD` | Agenda del día y detalle al pulsar una cita | `GET /api/citas?fecha=AAAA-MM-DD` |
+| `/agenda` | Cambio de estado en el panel de detalle | `PATCH /api/citas/{id}/estado` |
+| `/agenda/salon` | Ficha del salón, catálogo y equipo para el dueño | `GET /api/salon`, `GET /api/servicios`, `GET /api/estilistas` |
+| `/registro` | Alta del salón y de la cuenta del dueño | `POST /api/auth/registro` |
+| `/agenda/salon` | Edición del horario, de servicios y alta de estilistas | `PUT /api/salon/configuracion`, `POST /api/servicios`, `PUT /api/servicios/{id}`, `POST /api/estilistas` |
+| `/agenda/nueva` | Creación de una cita confirmada | `POST /api/citas` |
+| `/agenda` | Borrador de recordatorio desde el detalle de una cita | `POST /api/citas/{id}/recordatorio` |
+| `/agenda/plan` | Inicio de la suscripción en Stripe | `POST /api/pagos/suscripcion` |
+| `/api/pagos/resultado` | Pantalla de retorno del checkout | `GET /api/pagos/resultado` |
+| `/reservar/<slug>/consulta` | Consulta pública por chat | `POST /api/publico/salones/{slug}/chat` |
+| `/agenda/solicitudes` | Bandeja de contacto y acción para marcar atendida | `GET /api/solicitudes`, `PATCH /api/solicitudes/{id}/atendida` |
+| `/reservar/<slug>` | Reserva sin cuenta | `GET /api/publico/salones/{slug}`, `GET …/disponibilidad`, `POST …/reservas` |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+El dueño ve el equipo mediante `GET /api/estilistas` y el salón mediante `GET /api/salon`.
+El estilista ve su propia agenda y los datos públicos de su salón.
+El enlace **Reserva pública** abre la página de clientes del salón de la sesión.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Para que Stripe vuelva a la pantalla de resultado del frontend, configura `URL_PUBLICA`
+en el backend con el origen del frontend, por ejemplo `http://localhost:3000`.
+El webhook de Stripe sigue apuntando al backend en `/api/pagos/webhook`.
+Chat y recordatorios requieren que Spring tenga un proveedor de IA configurado
+y que el salón tenga créditos disponibles.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para probar una reserva usa un salón de pruebas. Ejecuta `pnpm lint` y `pnpm build` para verificar el proyecto.
