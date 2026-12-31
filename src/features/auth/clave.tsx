@@ -9,9 +9,11 @@ type Props = {
   nueva?: boolean;
   error?: boolean;
   enviando?: boolean;
+  value?: string;
+  onChange?: (value: string) => void;
 };
 
-export function Clave({ nueva, error, enviando }: Props) {
+export function Clave({ nueva, error, enviando, value, onChange }: Props) {
   const [visible, mostrar] = useState(false);
   const id = nueva ? "registro-password" : "login-password";
 
@@ -32,6 +34,12 @@ export function Clave({ nueva, error, enviando }: Props) {
           aria-invalid={error}
           aria-describedby={nueva ? "requisitos-clave" : undefined}
           readOnly={enviando}
+          {...(onChange
+            ? {
+                value: value ?? "",
+                onChange: (e) => onChange(e.target.value),
+              }
+            : {})}
         />
         <button
           type="button"
@@ -40,7 +48,11 @@ export function Clave({ nueva, error, enviando }: Props) {
           onClick={() => mostrar(!visible)}
           className="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-suave hover:bg-papel hover:text-bosque"
         >
-          {visible ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+          {visible ? (
+            <EyeOff className="size-[18px]" />
+          ) : (
+            <Eye className="size-[18px]" />
+          )}
         </button>
       </div>
       {nueva && (
