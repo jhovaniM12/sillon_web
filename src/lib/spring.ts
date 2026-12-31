@@ -15,6 +15,6 @@ export function spring<T>(
     ...opciones,
     headers,
     redirect: "error",
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(45000),
   });
 }
